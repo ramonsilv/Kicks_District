@@ -1,46 +1,151 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Produtos | Kicks District</title>
-<meta name="description" content="Catálogo Kicks District: busque e filtre sneakers por nome e categoria.">
-<link rel="icon" href="assets/favicon/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/style.css">
-<script src="js/dados.js" defer></script><script src="js/main.js" defer></script><script src="js/produtos.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produtos | Kicks District</title>
+  <meta name="description" content="Catálogo Kicks District: busque e filtre sneakers por nome e categoria.">
+  <link rel="icon" href="assets/favicon/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/produtos.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Ir para o conteúdo</a>
-<header class="hd"><div class="wrap">
-<a class="logo" href="index.html"><img src="assets/img/logo/logo-kicks-district.png" alt="Kicks District — página inicial"></a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
-<nav id="menu" aria-label="Principal"><ul><li><a href="index.html">Home</a></li><li><a href="produtos.html" aria-current="page">Produtos</a></li><li><a href="contato.html">Contato</a></li></ul></nav>
-</div></header>
-<main id="main">
-<section class="sec"><div class="wrap">
-<p class="eyebrow">Catálogo</p><h1>Nossos kicks</h1>
-<p class="nota" style="margin:1rem 0 2rem;max-width:60ch">Explore os modelos, busque por nome ou categoria e abra os detalhes de cada par.</p>
-<div class="tools" role="search">
-<div><label for="busca">Buscar</label><input id="busca" type="search" placeholder="Ex.: Jordan, corrida" autocomplete="off"></div>
-<div><label for="categoria">Categoria</label><select id="categoria"><option value="">Todas</option></select></div>
-<div><label for="ordem">Ordenar</label><select id="ordem"><option value="original">Ordem original</option><option value="az">Nome (A–Z)</option></select></div>
-<button class="btn ghost" id="limpar" type="button">Limpar filtros</button>
-</div>
-<p class="nota" id="contagem" role="status" style="margin-bottom:1rem"></p>
-<ul class="grid" id="grade"></ul>
-<noscript><p class="nota">Ative o JavaScript para visualizar o catálogo.</p></noscript>
-<div class="vazio" id="vazio" hidden><p style="margin-bottom:1rem">Nenhum modelo encontrado para essa busca.</p><button class="btn" id="limpar-vazio" type="button">Limpar filtros</button></div>
-</div></section>
-<dialog id="detalhe" aria-labelledby="d-nome">
-<form method="dialog"><button class="btn ghost x" aria-label="Fechar detalhes">Fechar</button></form>
-<div class="dl"><img id="d-img" alt=""><div><span class="tag" id="d-cat"></span><h2 id="d-nome" style="margin:0"></h2><p id="d-desc"></p>
-<p class="nota">Preço e disponibilidade: fale com a Kicks District.</p><a class="btn" href="contato.html">Pedir informações</a></div></div>
-</dialog>
-</main>
-<footer class="ft"><div class="wrap">
-<img src="assets/img/logo/logo-kicks-district.png" alt="Kicks District">
-<ul><li><a href="index.html">Home</a></li><li><a href="produtos.html">Produtos</a></li><li><a href="contato.html">Contato</a></li></ul>
-<p>&copy; <span data-ano>2026</span> Kicks District. Marcas citadas pertencem aos seus respectivos titulares.</p>
-</div></footer>
+
+  <header class="cabecalho">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <img src="assets/img/logo/logo.png" alt="Kicks District, ir para a página inicial">
+      </a>
+      <button class="botao-menu" id="botao-menu" type="button" aria-expanded="false" aria-controls="menu-navegacao">Menu</button>
+      <nav class="menu-navegacao" id="menu-navegacao" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="produtos.html" aria-current="page">Produtos</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao">
+      <div class="container">
+        <span class="etiqueta-categoria">Catálogo</span>
+        <h1>Nossos kicks</h1>
+        <p class="texto-suave" style="margin: 1rem 0 2rem">Busque por nome ou categoria e abra os detalhes de cada par.</p>
+
+        <div class="filtros" role="search">
+          <div>
+            <label for="campo-busca">Buscar</label>
+            <input id="campo-busca" type="search" placeholder="Ex.: Jordan, corrida" autocomplete="off">
+          </div>
+          <div>
+            <label for="filtro-categoria">Categoria</label>
+            <select id="filtro-categoria">
+              <option value="">Todas</option>
+              <option value="Corrida">Corrida</option>
+              <option value="Clássicos">Clássicos</option>
+              <option value="Hype">Hype</option>
+            </select>
+          </div>
+          <div>
+            <label for="ordenacao">Ordenar</label>
+            <select id="ordenacao">
+              <option value="original">Ordem original</option>
+              <option value="az">Nome (A a Z)</option>
+            </select>
+          </div>
+          <button class="botao-contorno" id="botao-limpar" type="button">Limpar filtros</button>
+        </div>
+
+        <p class="texto-suave" id="contador-produtos" role="status" style="margin-bottom: 1rem"></p>
+
+        <!-- Para adicionar um produto: copie um bloco <li> inteiro, troque os textos e a imagem.
+             O número em data-ordem define a posição na "Ordem original". -->
+        <ul class="grade-produtos" id="lista-produtos">
+          <li class="cartao-produto" data-categoria="Hype" data-ordem="0">
+            <img src="assets/img/produtos/jordan-1-chicago.png" alt="Tênis Air Jordan 1 Chicago" loading="lazy">
+            <div class="cartao-texto">
+              <span class="etiqueta-categoria">Hype</span>
+              <h3 class="nome-produto">Air Jordan 1 Chicago</h3>
+              <p class="descricao-produto">Mais que tênis, é estilo de vida.</p>
+              <button class="botao-contorno botao-detalhes" type="button">Ver detalhes</button>
+            </div>
+          </li>
+          <li class="cartao-produto" data-categoria="Corrida" data-ordem="1">
+            <img src="assets/img/produtos/pegasus-41.png" alt="Tênis Nike ZoomX Pegasus 41" loading="lazy">
+            <div class="cartao-texto">
+              <span class="etiqueta-categoria">Corrida</span>
+              <h3 class="nome-produto">Nike ZoomX Pegasus 41</h3>
+              <p class="descricao-produto">Leveza, respirabilidade e alta performance.</p>
+              <button class="botao-contorno botao-detalhes" type="button">Ver detalhes</button>
+            </div>
+          </li>
+          <li class="cartao-produto" data-categoria="Clássicos" data-ordem="2">
+            <img src="assets/img/produtos/air-force-1.png" alt="Tênis Nike Air Force 1 Triple White" loading="lazy">
+            <div class="cartao-texto">
+              <span class="etiqueta-categoria">Clássicos</span>
+              <h3 class="nome-produto">Nike Air Force 1 Triple White</h3>
+              <p class="descricao-produto">O clássico nunca sai de moda.</p>
+              <button class="botao-contorno botao-detalhes" type="button">Ver detalhes</button>
+            </div>
+          </li>
+          <li class="cartao-produto" data-categoria="Clássicos" data-ordem="3">
+            <img src="assets/img/produtos/vans-old-skool.png" alt="Tênis Vans Old Skool Black/White" loading="lazy">
+            <div class="cartao-texto">
+              <span class="etiqueta-categoria">Clássicos</span>
+              <h3 class="nome-produto">Vans Old Skool Black/White</h3>
+              <p class="descricao-produto">Do seu jeito, em qualquer lugar.</p>
+              <button class="botao-contorno botao-detalhes" type="button">Ver detalhes</button>
+            </div>
+          </li>
+          <li class="cartao-produto" data-categoria="Hype" data-ordem="4">
+            <img src="assets/img/produtos/yeezy-700.png" alt="Tênis Adidas Yeezy 700 Analog" loading="lazy">
+            <div class="cartao-texto">
+              <span class="etiqueta-categoria">Hype</span>
+              <h3 class="nome-produto">Adidas Yeezy 700 Analog</h3>
+              <p class="descricao-produto">Design inovador e máximo conforto.</p>
+              <button class="botao-contorno botao-detalhes" type="button">Ver detalhes</button>
+            </div>
+          </li>
+        </ul>
+
+        <div class="aviso-vazio" id="aviso-vazio" hidden>
+          <p style="margin-bottom: 1rem">Nenhum modelo encontrado para essa busca.</p>
+          <button class="botao" id="botao-limpar-vazio" type="button">Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="janela-detalhes" aria-labelledby="detalhe-nome">
+      <form method="dialog">
+        <button class="botao-contorno botao-fechar" aria-label="Fechar detalhes">Fechar</button>
+      </form>
+      <div class="detalhe">
+        <img id="detalhe-imagem" alt="">
+        <div class="detalhe-texto">
+          <span class="etiqueta-categoria" id="detalhe-categoria"></span>
+          <h2 id="detalhe-nome"></h2>
+          <p id="detalhe-descricao"></p>
+          <p class="texto-suave">Preço e disponibilidade: fale com a Kicks District.</p>
+          <a class="botao" href="contato.html">Pedir informações</a>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <img src="assets/img/logo/logo.png" alt="Kicks District">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+      <p>&copy; <span id="ano-atual">2026</span> Kicks District. Marcas citadas pertencem aos seus respectivos titulares.</p>
+    </div>
+  </footer>
+
 </body>
 </html>

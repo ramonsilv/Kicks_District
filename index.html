@@ -5,23 +5,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kicks District | Sneakers e streetwear</title>
-  <meta name="description"
-    content="Kicks District: sneakers e cultura urbana. Conheça os destaques e explore o catálogo.">
-  <link rel="icon" href="assets/favicon/favicon.png" type="image/png">
+  <meta name="description" content="Kicks District: sneakers e cultura urbana. Veja os destaques e explore o catálogo.">
+  <link rel="icon" href="assets/favicon/favicon.png"> <!-- FAVICON-->
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/dados.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 
 <body>
-  <a class="skip" href="#main">Ir para o conteúdo</a>
-  <header class="hd">
-    <div class="wrap">
-      <a class="logo" href="index.html"><img src="assets/img/logo/logo-kicks-district.png"
-          alt="Kicks District — página inicial"></a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"
-        aria-label="Abrir menu"><span></span><span></span><span></span></button>
-      <nav id="menu" aria-label="Principal">
+
+  <!--NAVBAR NAVEGAÇÃO-->
+  <header class="cabecalho">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <img src="assets/img/logo/logo.png" alt="Kicks District, ir para a página inicial">
+      </a><!-- LOGO KICKS DISTRICT-->
+      <button class="botao-menu" id="botao-menu" type="button" aria-expanded="false"
+        aria-controls="menu-navegacao">Menu</button>
+      <nav class="menu-navegacao" id="menu-navegacao" aria-label="Menu principal">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="produtos.html">Produtos</a></li>
@@ -31,84 +31,120 @@
     </div>
   </header>
 
-  <!--CORPO SITE-->
-  <main id="main">
-    <section class="hero">
-      <div class="wrap">
+  <main>
+    <section class="secao inicio">
+      <div class="container">
         <div>
-          <p class="eyebrow" style="margin:0 0 1rem">Sneaker culture</p>
-          <h1>Your city.<br>Your kicks.</h1>
-          <p>Sneakers que carregam personalidade. Descubra os modelos do catálogo Kicks District.</p>
-          <div class="acoes"><a class="btn" href="produtos.html">Ver produtos</a><a class="btn ghost"
-              href="contato.html">Fale com a gente</a></div>
+          <span class="etiqueta-categoria">Sneaker culture</span>
+          <h1>SUA CIDADE.<br>SEU kicks.</h1>
+          <p class="texto-suave">Kicks que carregam personalidade. Descubra os modelos do catálogo Kicks District.
+          </p>
+          <div class="grupo-botoes">
+            <a class="botao" href="produtos.html">Ver produtos</a>
+            <a class="botao-contorno" href="contato.html">Fale com a gente</a>
+          </div>
         </div>
-        <img src="assets/img/produtos/produto-05.png"
-          alt="Adidas Yeezy 700 Analog sobre rocha escura, campanha Kicks District" width="511" height="509"
-          fetchpriority="high">
+        <img src="assets/img/produtos/yeezy-700.png" alt="Adidas Yeezy 700 Analog sobre uma rocha escura" width="511"
+          height="509">
       </div>
     </section>
 
-    <section class="sec">
-      <div class="wrap">
+    <section class="secao">
+      <div class="container">
         <h2>Campanhas</h2>
-        <div class="car" role="region" aria-roledescription="carrossel" aria-label="Campanhas Kicks District">
-          <div class="car-tr"><img src="assets/img/banners/carrossel-01.svg"
-              alt="Campanha Kicks District: Energia em cada passo, linha de performance" width="1600" height="1000"><img
-              src="assets/img/banners/carrossel-02.svg" alt="Campanha Kicks District: Clássico nunca sai de cena"
-              width="1600" height="1000" loading="lazy"><img src="assets/img/banners/carrossel-03.svg"
-              alt="Campanha Kicks District: A rua é sua pista" width="1600" height="1000" loading="lazy"></div>
-          <button class="car-nav prev" type="button" aria-label="Slide anterior">&lsaquo;</button>
-          <button class="car-nav next" type="button" aria-label="Próximo slide">&rsaquo;</button>
-          <div class="car-ctl">
-            <div class="car-dots" role="group" aria-label="Escolher slide"></div><button class="car-pause"
-              type="button">Pausar</button>
+        <div class="carrossel" id="carrossel" role="region" aria-roledescription="carrossel"
+          aria-label="Campanhas Kicks District">
+          <div class="carrossel-faixa">
+            <img src="assets/img/banners/banner-corrida.svg"
+              alt="Campanha Kicks District: energia em cada passo, linha de corrida" width="1600" height="1000">
+            <img src="assets/img/banners/banner-classico.svg"
+              alt="Campanha Kicks District: o clássico nunca sai de cena" width="1600" height="1000">
+            <img src="assets/img/banners/banner-rua.svg" alt="Campanha Kicks District: a rua é sua pista" width="1600"
+              height="1000">
+          </div>
+          <button class="carrossel-seta seta-anterior" id="seta-anterior" type="button"
+            aria-label="Slide anterior">&lsaquo;</button>
+          <button class="carrossel-seta seta-proxima" id="seta-proxima" type="button"
+            aria-label="Próximo slide">&rsaquo;</button>
+          <div class="carrossel-bolinhas">
+            <button class="bolinha" type="button" aria-label="Ir para o slide 1 de 3"></button>
+            <button class="bolinha" type="button" aria-label="Ir para o slide 2 de 3"></button>
+            <button class="bolinha" type="button" aria-label="Ir para o slide 3 de 3"></button>
           </div>
         </div>
       </div>
     </section>
-    <section class="sec">
-      <div class="wrap">
+
+    <section class="secao">
+      <div class="container">
         <h2>Escolha seu estilo</h2>
-        <div class="cats">
-          <a href="produtos.html?cat=Corrida">Corrida<span>Leveza e performance</span></a>
-          <a href="produtos.html?cat=Cl%C3%A1ssicos">Clássicos<span>Silhuetas atemporais</span></a>
-          <a href="produtos.html?cat=Hype">Hype<span>Ícones da cultura sneaker</span></a>
+        <div class="lista-categorias">
+          <a href="produtos.html?categoria=Corrida">Corrida <span>Leveza e performance</span></a>
+          <a href="produtos.html?categoria=Cl%C3%A1ssicos">Clássicos <span>Silhuetas atemporais</span></a>
+          <a href="produtos.html?categoria=Hype">Hype <span>Ícones da cultura sneaker</span></a>
         </div>
       </div>
     </section>
-    <section class="sec">
-      <div class="wrap">
+
+    <section class="secao">
+      <div class="container">
         <h2>Em destaque</h2>
-        <ul class="grid" id="destaques"></ul>
-        <noscript>
-          <p class="nota">Ative o JavaScript para ver os destaques ou acesse o <a href="produtos.html">catálogo</a>.</p>
-        </noscript>
-        <p style="margin-top:1.5rem"><a class="btn" href="produtos.html">Ver catálogo completo</a></p>
+        <ul class="grade-produtos">
+          <li class="cartao-produto" data-categoria="Hype" data-ordem="0">
+            <img src="assets/img/produtos/jordan-1-chicago.png" alt="Tênis Air Jordan 1 Chicago" loading="lazy">
+            <div class="cartao-texto">
+              <span class="etiqueta-categoria">Hype</span>
+              <h3 class="nome-produto">Air Jordan 1 Chicago</h3>
+              <p class="descricao-produto">Mais que tênis, é estilo de vida.</p>
+              <a class="botao-contorno" href="produtos.html">Ver no catálogo</a>
+            </div>
+          </li>
+          <li class="cartao-produto" data-categoria="Corrida" data-ordem="1">
+            <img src="assets/img/produtos/pegasus-41.png" alt="Tênis Nike ZoomX Pegasus 41" loading="lazy">
+            <div class="cartao-texto">
+              <span class="etiqueta-categoria">Corrida</span>
+              <h3 class="nome-produto">Nike ZoomX Pegasus 41</h3>
+              <p class="descricao-produto">Leveza, respirabilidade e alta performance.</p>
+              <a class="botao-contorno" href="produtos.html">Ver no catálogo</a>
+            </div>
+          </li>
+          <li class="cartao-produto" data-categoria="Clássicos" data-ordem="2">
+            <img src="assets/img/produtos/air-force-1.png" alt="Tênis Nike Air Force 1 Triple White" loading="lazy">
+            <div class="cartao-texto">
+              <span class="etiqueta-categoria">Clássicos</span>
+              <h3 class="nome-produto">Nike Air Force 1 Triple White</h3>
+              <p class="descricao-produto">O clássico nunca sai de moda.</p>
+              <a class="botao-contorno" href="produtos.html">Ver no catálogo</a>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
-    <section class="sec">
-      <div class="wrap">
-        <p class="eyebrow">Kicks District</p>
+
+    <section class="secao">
+      <div class="container">
         <h2>Mais que um tênis.<br>Uma identidade.</h2>
-        <p class="nota" style="max-width:60ch;font-size:1rem">A Kicks District nasce da cultura sneaker e do streetwear:
-          cada par é uma forma de se expressar na cidade. Aqui, o tênis é o protagonista.</p>
-        <p style="margin-top:1.5rem"><a class="btn ghost" href="contato.html">Entrar em contato</a></p>
+        <p class="texto-suave">A Kicks District nasce da cultura sneaker e do streetwear: cada par é uma forma de se
+          expressar na cidade.</p>
+        <p style="margin-top: 1.5rem"><a class="botao-contorno" href="contato.html">Entrar em contato</a></p>
       </div>
     </section>
   </main>
 
-  <!--RODAPÉ-->
-  <footer class="ft">
-    <div class="wrap">
-      <img src="assets/img/logo/logo-kicks-district.png" alt="Kicks District">
+  <!----RODAPE-->
+  <footer class="rodape">
+    <div class="container">
+      <img src="assets/img/logo/logo.png" alt="Kicks District">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="produtos.html">Produtos</a></li>
         <li><a href="contato.html">Contato</a></li>
       </ul>
-      <p>&copy; <span data-ano>2026</span> Kicks District. Marcas citadas pertencem aos seus respectivos titulares.</p>
+      <p>&copy; <span id="ano-atual">2026</span> Kicks District. Marcas citadas pertencem aos seus respectivos
+        titulares.</p>
     </div>
   </footer>
+
 </body>
 
 </html>

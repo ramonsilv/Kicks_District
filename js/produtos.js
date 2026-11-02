@@ -1,40 +1,103 @@
-// Catálogo: busca, filtro por categoria, ordenação e modal de detalhes.
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const grade = $('grade');
-  if (!grade || !window.PRODUTOS) return;
-  const q = $('busca'), cat = $('categoria'), ord = $('ordem'), vazio = $('vazio'), cont = $('contagem'), dlg = $('detalhe');
-  const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// Página de produtos: busca, filtro por categoria, ordenação e janela de detalhes.
+// Os produtos ficam escritos direto no produtos.html. O JavaScript só esconde,
+// mostra e reordena os cartões que já existem.
 
-  [...new Set(PRODUTOS.map((p) => p.categoria))].forEach((c) => cat.append(new Option(c, c)));
+const campoBusca = document.querySelector("#campo-busca");
+const filtroCategoria = document.querySelector("#filtro-categoria");
+const ordenacao = document.querySelector("#ordenacao");
+const botaoLimpar = document.querySelector("#botao-limpar");
+const listaProdutos = document.querySelector("#lista-produtos");
+const avisoVazio = document.querySelector("#aviso-vazio");
+const botaoLimparVazio = document.querySelector("#botao-limpar-vazio");
+const contador = document.querySelector("#contador-produtos");
 
-  function render() {
-    const t = norm(q.value.trim());
-    let lista = PRODUTOS.filter((p) => (!cat.value || p.categoria === cat.value) && (!t || norm(p.nome + ' ' + p.categoria).includes(t)));
-    if (ord.value === 'az') lista = [...lista].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-    // Quando houver "preco" nos dados, adicione aqui as ordenações por menor/maior preço.
-    grade.replaceChildren(...lista.map((p) => KD.criarCard(p)));
-    vazio.hidden = lista.length > 0;
-    cont.textContent = lista.length + (lista.length === 1 ? ' modelo' : ' modelos');
-  }
-  function limpar() { q.value = ''; cat.value = ''; ord.value = 'original'; render(); q.focus(); }
+// Tira acentos e deixa tudo minúsculo, assim "classicos" encontra "Clássicos"
+function simplificarTexto(texto) {
+  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
 
-  function abrir(id) {
-    const p = PRODUTOS.find((x) => x.id === id);
-    if (!p) return;
-    $('d-img').src = p.img; $('d-img').alt = 'Tênis ' + p.nome;
-    $('d-cat').textContent = p.categoria; $('d-nome').textContent = p.nome; $('d-desc').textContent = p.desc;
-    dlg.showModal(); // Esc, foco preso e retorno do foco ao botão de origem são nativos do <dialog>
-  }
+function atualizarLista() {
+  const textoBuscado = simplificarTexto(campoBusca.value.trim());
+  const cartoes = Array.from(listaProdutos.querySelectorAll(".cartao-produto"));
+  let quantidadeVisivel = 0;
 
-  [q, cat, ord].forEach((c) => c.addEventListener('input', render));
-  $('limpar').addEventListener('click', limpar);
-  $('limpar-vazio').addEventListener('click', limpar);
-  grade.addEventListener('click', (e) => { const a = e.target.closest('a[data-id]'); if (a) { e.preventDefault(); abrir(a.dataset.id); } });
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  // 1) esconde ou mostra cada cartão
+  cartoes.forEach(function (cartao) {
+    const nome = cartao.querySelector(".nome-produto").textContent;
+    const categoria = cartao.dataset.categoria;
 
-  const url = new URLSearchParams(location.search), c0 = url.get('cat');
-  if (c0 && [...cat.options].some((o) => o.value === c0)) cat.value = c0;
-  render();
-  if (url.get('produto')) abrir(url.get('produto'));
-})();
+    const combinaComBusca = simplificarTexto(nome + " " + categoria).includes(textoBuscado);
+    const combinaComCategoria = filtroCategoria.value === "" || filtroCategoria.value === categoria;
+
+    if (combinaComBusca && combinaComCategoria) {
+      cartao.classList.remove("escondido");
+      quantidadeVisivel++;
+    } else {
+      cartao.classList.add("escondido");
+    }
+  });
+
+  // 2) reorganiza: A-Z pelo nome, ou a ordem original (data-ordem do HTML)
+  cartoes.sort(function (a, b) {
+    if (ordenacao.value === "az") {
+      const nomeA = a.querySelector(".nome-produto").textContent;
+      const nomeB = b.querySelector(".nome-produto").textContent;
+      return nomeA.localeCompare(nomeB, "pt-BR");
+    }
+    return a.dataset.ordem - b.dataset.ordem;
+  });
+  cartoes.forEach(function (cartao) {
+    listaProdutos.appendChild(cartao); // appendChild de um item que já existe só muda ele de lugar
+  });
+
+  // 3) avisos
+  avisoVazio.hidden = quantidadeVisivel > 0;
+  contador.textContent = quantidadeVisivel + (quantidadeVisivel === 1 ? " modelo" : " modelos");
+}
+
+function limparFiltros() {
+  campoBusca.value = "";
+  filtroCategoria.value = "";
+  ordenacao.value = "original";
+  atualizarLista();
+  campoBusca.focus();
+}
+
+campoBusca.addEventListener("input", atualizarLista);
+filtroCategoria.addEventListener("change", atualizarLista);
+ordenacao.addEventListener("change", atualizarLista);
+botaoLimpar.addEventListener("click", limparFiltros);
+botaoLimparVazio.addEventListener("click", limparFiltros);
+
+// ----- Janela de detalhes -----
+// Usamos a tag <dialog>: o navegador já cuida do Esc, do foco e de devolver o foco ao botão.
+const janelaDetalhes = document.querySelector("#janela-detalhes");
+
+listaProdutos.addEventListener("click", function (evento) {
+  const botao = evento.target.closest(".botao-detalhes");
+  if (!botao) return; // clicou em outra coisa, ignora
+
+  const cartao = botao.closest(".cartao-produto");
+  const imagem = cartao.querySelector("img");
+
+  document.querySelector("#detalhe-imagem").src = imagem.src;
+  document.querySelector("#detalhe-imagem").alt = imagem.alt;
+  document.querySelector("#detalhe-categoria").textContent = cartao.dataset.categoria;
+  document.querySelector("#detalhe-nome").textContent = cartao.querySelector(".nome-produto").textContent;
+  document.querySelector("#detalhe-descricao").textContent = cartao.querySelector(".descricao-produto").textContent;
+
+  janelaDetalhes.showModal();
+});
+
+// clicar fora da janela (no fundo escuro) também fecha
+janelaDetalhes.addEventListener("click", function (evento) {
+  if (evento.target === janelaDetalhes) janelaDetalhes.close();
+});
+
+// ----- Vindo da página inicial com ?categoria=Corrida na URL -----
+const categoriaDaUrl = new URLSearchParams(window.location.search).get("categoria");
+if (categoriaDaUrl) {
+  filtroCategoria.value = categoriaDaUrl;
+}
+
+atualizarLista();

@@ -1,40 +1,75 @@
-// Validação do formulário. Sem serviço de envio configurado, NÃO simula envio.
-(() => {
-  const f = document.getElementById('form-contato');
-  if (!f) return;
-  const ENDPOINT = ''; // Cole aqui a URL de um serviço de formulários (ex.: Formspree). Vazio = envio não conectado.
-  const status = document.getElementById('status'), btn = f.querySelector('[type=submit]');
-  const regras = {
-    nome: (v) => v.length >= 2 || 'Informe seu nome (mínimo 2 caracteres).',
-    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Informe um e-mail válido, como nome@dominio.com.',
-    assunto: (v) => v.length >= 3 || 'Informe o assunto.',
-    mensagem: (v) => v.length >= 10 || 'Escreva uma mensagem com pelo menos 10 caracteres.'
-  };
-  const campos = Object.keys(regras);
-  function validar(c) {
-    const r = regras[c](f.elements[c].value.trim()), ok = r === true;
-    f.elements[c].setAttribute('aria-invalid', String(!ok));
-    document.getElementById('erro-' + c).textContent = ok ? '' : r;
-    return ok;
-  }
-  campos.forEach((c) => f.elements[c].addEventListener('blur', () => validar(c)));
+// Página de contato: validação do formulário.
+// Enquanto "enderecoDeEnvio" estiver vazio, o formulário só valida e avisa isso.
 
-  f.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (btn.disabled) return;
-    const ruins = campos.filter((c) => !validar(c));
-    if (ruins.length) {
-      status.textContent = `Corrija ${ruins.length} ${ruins.length > 1 ? 'campos' : 'campo'} antes de enviar.`;
-      f.elements[ruins[0]].focus();
-      return;
-    }
-    if (!ENDPOINT) { status.textContent = 'Dados validados, mas o envio ainda não está conectado a um serviço. Nenhuma mensagem foi enviada.'; return; }
-    btn.disabled = true; status.textContent = 'Enviando…';
-    try {
-      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
-      if (!r.ok) throw new Error(r.status);
-      status.textContent = 'Mensagem enviada. Obrigado pelo contato!'; f.reset();
-    } catch { status.textContent = 'Não foi possível enviar agora. Tente novamente mais tarde.'; }
-    finally { btn.disabled = false; }
+// Quando tiver um serviço de formulário (ex.: Formspree), cole o endereço dele aqui:
+const enderecoDeEnvio = "";
+
+const formulario = document.querySelector("#formulario-contato");
+const botaoEnviar = document.querySelector("#botao-enviar");
+const mensagemStatus = document.querySelector("#mensagem-status");
+
+// Confere um campo. Devolve true se estiver certo e false se tiver erro.
+function validarCampo(campo) {
+  const valor = campo.value.trim();
+  let textoDoErro = "";
+
+  if (valor === "") {
+    textoDoErro = "Preencha este campo.";
+  } else if (campo.name === "email" && !/^\S+@\S+\.\S+$/.test(valor)) {
+    textoDoErro = "Digite um e-mail válido, como nome@site.com.";
+  } else if (campo.name === "mensagem" && valor.length < 10) {
+    textoDoErro = "Escreva pelo menos 10 caracteres.";
+  }
+
+  // cada campo tem um parágrafo de erro com id "erro-" + o name do campo
+  document.querySelector("#erro-" + campo.name).textContent = textoDoErro;
+  campo.setAttribute("aria-invalid", textoDoErro !== "");
+  return textoDoErro === "";
+}
+
+const camposDoFormulario = formulario.querySelectorAll("input, textarea");
+
+camposDoFormulario.forEach(function (campo) {
+  campo.addEventListener("blur", function () {
+    validarCampo(campo);
   });
-})();
+});
+
+formulario.addEventListener("submit", async function (evento) {
+  evento.preventDefault(); // impede a página de recarregar
+
+  let primeiroCampoComErro = null;
+  camposDoFormulario.forEach(function (campo) {
+    const campoEstaCerto = validarCampo(campo);
+    if (!campoEstaCerto && !primeiroCampoComErro) {
+      primeiroCampoComErro = campo;
+    }
+  });
+
+  if (primeiroCampoComErro) {
+    mensagemStatus.textContent = "Corrija os campos marcados antes de enviar.";
+    primeiroCampoComErro.focus();
+    return;
+  }
+
+  if (enderecoDeEnvio === "") {
+    mensagemStatus.textContent = "Dados validados, mas o envio ainda não está conectado a nenhum serviço. Nenhuma mensagem foi enviada.";
+    return;
+  }
+
+  botaoEnviar.disabled = true; // evita clicar duas vezes
+  mensagemStatus.textContent = "Enviando...";
+  try {
+    const resposta = await fetch(enderecoDeEnvio, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(formulario)))
+    });
+    if (!resposta.ok) throw new Error("Falha no envio");
+    mensagemStatus.textContent = "Mensagem enviada. Obrigado pelo contato!";
+    formulario.reset();
+  } catch (erro) {
+    mensagemStatus.textContent = "Não foi possível enviar agora. Tente novamente mais tarde.";
+  }
+  botaoEnviar.disabled = false;
+});

@@ -1,77 +1,77 @@
-// Comportamentos compartilhados: menu, cabeçalho, ano, imagens com falha, destaques e carrossel.
-(() => {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+// Código que roda em todas as páginas: menu do celular, ano do rodapé,
+// imagens com erro e o carrossel da página inicial.
 
-  document.documentElement.classList.add('js');
+// ----- Menu do celular -----
+const botaoMenu = document.querySelector("#botao-menu");
+const menuNavegacao = document.querySelector("#menu-navegacao");
 
-  // Card de produto (usado também por produtos.js). Textos entram via textContent.
-  window.KD = { criarCard(p) {
-    const li = el('li', 'card'), img = el('img'), box = el('div'), a = el('a', 'btn ghost', 'Ver detalhes');
-    img.src = p.img; img.alt = 'Tênis ' + p.nome; img.loading = 'lazy';
-    a.href = 'produtos.html?produto=' + encodeURIComponent(p.id); a.dataset.id = p.id;
-    box.append(el('span', 'tag', p.categoria), el('h3', '', p.nome), el('p', '', p.desc), a);
-    li.append(img, box);
-    return li;
-  } };
+botaoMenu.addEventListener("click", function () {
+  // toggle liga a classe "aberto" se não tiver, e desliga se já tiver
+  const menuAberto = menuNavegacao.classList.toggle("aberto");
+  botaoMenu.setAttribute("aria-expanded", menuAberto);
+});
 
-  // Menu móvel
-  const hd = $('.hd'), btn = $('.menu-btn'), nav = $('#menu');
-  if (btn && nav) {
-    const set = (aberto) => {
-      nav.classList.toggle('aberto', aberto);
-      btn.setAttribute('aria-expanded', String(aberto));
-      btn.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
-    };
-    btn.addEventListener('click', () => set(!nav.classList.contains('aberto')));
-    nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aberto')) { set(false); btn.focus(); } });
-    matchMedia('(min-width: 721px)').addEventListener('change', () => set(false));
-  }
-  if (hd) addEventListener('scroll', () => hd.classList.toggle('rolou', scrollY > 10), { passive: true });
+// ----- Ano do rodapé -----
+document.querySelector("#ano-atual").textContent = new Date().getFullYear();
 
-  $$('[data-ano]').forEach((e) => { e.textContent = new Date().getFullYear(); });
-  document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.classList.add('falha'); }, true);
-
-  // Destaques da home
-  const dest = $('#destaques');
-  if (dest && window.PRODUTOS) window.PRODUTOS.filter((p) => p.destaque).forEach((p) => dest.append(window.KD.criarCard(p)));
-
-  // Carrossel
-  const car = $('.car');
-  if (!car) return;
-  const tr = $('.car-tr', car), slides = $$('img', tr), dots = $('.car-dots', car), pb = $('.car-pause', car), n = slides.length;
-  let i = 0, timer = null, pausado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const bolinhas = slides.map((_, j) => {
-    const b = el('button'); b.type = 'button';
-    b.setAttribute('aria-label', `Ir para o slide ${j + 1} de ${n}`);
-    b.addEventListener('click', () => { ir(j); pausar(true); });
-    dots.append(b); return b;
+// ----- Se uma imagem não carregar, marcamos ela para aparecer o texto alternativo -----
+document.querySelectorAll("img").forEach(function (imagem) {
+  imagem.addEventListener("error", function () {
+    imagem.classList.add("imagem-quebrada");
   });
-  function ir(k) {
-    i = (k + n) % n;
-    tr.style.transform = `translateX(${-100 * i}%)`;
-    slides.forEach((s, j) => s.setAttribute('aria-hidden', String(j !== i)));
-    bolinhas.forEach((b, j) => (j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+});
+
+// ----- Carrossel (só existe na página inicial) -----
+const carrossel = document.querySelector("#carrossel");
+
+if (carrossel) {
+  const faixaDeSlides = carrossel.querySelector(".carrossel-faixa");
+  const bolinhas = carrossel.querySelectorAll(".bolinha");
+  const totalDeSlides = bolinhas.length;
+  let slideAtual = 0;
+  let relogioAutomatico = null;
+
+  function mostrarSlide(numero) {
+    // o "% total" faz o carrossel dar a volta: depois do último vem o primeiro
+    slideAtual = (numero + totalDeSlides) % totalDeSlides;
+    faixaDeSlides.style.transform = "translateX(-" + slideAtual * 100 + "%)";
+
+    bolinhas.forEach(function (bolinha, posicao) {
+      bolinha.classList.toggle("ativa", posicao === slideAtual);
+      bolinha.setAttribute("aria-current", posicao === slideAtual);
+    });
   }
-  function parar() { clearInterval(timer); timer = null; }
-  function tocar() { if (!pausado && n > 1 && !timer) timer = setInterval(() => ir(i + 1), 6000); }
-  function pausar(p) {
-    pausado = p; pb.textContent = p ? 'Reproduzir' : 'Pausar';
-    pb.setAttribute('aria-label', p ? 'Retomar apresentação automática' : 'Pausar apresentação automática');
-    p ? parar() : tocar();
+
+  function pararTrocaAutomatica() {
+    clearInterval(relogioAutomatico);
   }
-  $('.prev', car).addEventListener('click', () => { ir(i - 1); pausar(true); });
-  $('.next', car).addEventListener('click', () => { ir(i + 1); pausar(true); });
-  pb.addEventListener('click', () => pausar(!pausado));
-  car.addEventListener('mouseenter', parar); car.addEventListener('mouseleave', tocar);
-  car.addEventListener('focusin', parar); car.addEventListener('focusout', tocar);
-  car.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { ir(i - 1); pausar(true); }
-    if (e.key === 'ArrowRight') { ir(i + 1); pausar(true); }
+
+  carrossel.querySelector("#seta-anterior").addEventListener("click", function () {
+    pararTrocaAutomatica();
+    mostrarSlide(slideAtual - 1);
   });
-  if (n < 2) $$('.car-nav, .car-ctl', car).forEach((e) => { e.hidden = true; });
-  ir(0); pausar(pausado);
-})();
+
+  carrossel.querySelector("#seta-proxima").addEventListener("click", function () {
+    pararTrocaAutomatica();
+    mostrarSlide(slideAtual + 1);
+  });
+
+  bolinhas.forEach(function (bolinha, posicao) {
+    bolinha.addEventListener("click", function () {
+      pararTrocaAutomatica();
+      mostrarSlide(posicao);
+    });
+  });
+
+  // Troca sozinho a cada 6 segundos, mas para quando o mouse passa por cima
+  // (e nem começa se a pessoa pediu menos movimento no sistema).
+  const prefereMenosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefereMenosMovimento && totalDeSlides > 1) {
+    relogioAutomatico = setInterval(function () {
+      mostrarSlide(slideAtual + 1);
+    }, 6000);
+  }
+  carrossel.addEventListener("mouseenter", pararTrocaAutomatica);
+
+  mostrarSlide(0);
+}

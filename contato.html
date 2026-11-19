@@ -43,9 +43,9 @@
           <div>
             <h2>Canais de atendimento</h2>
             <!-- PREENCHER: e-mail, WhatsApp e redes sociais oficiais (ainda não foram informados) -->
-            <p class="texto-suave">[Preencher: e-mail de atendimento]</p>
-            <p class="texto-suave">[Preencher: WhatsApp ou telefone]</p>
-            <p class="texto-suave">[Preencher: redes sociais oficiais]</p>
+            <p class="texto-suave">Preencha: e-mail de atendimento</p>
+            <p class="texto-suave">Preencha: WhatsApp ou telefone</p>
+            <p class="texto-suave">Preencha: redes sociais oficiais</p>
           </div>
 
           <!-- FORMULARIO DE CONTATO-->
@@ -53,23 +53,25 @@
             <p class="texto-suave" style="margin-bottom: 1rem">Campos com * são obrigatórios.</p>
             <div class="campo-formulario">
               <label for="campo-nome">Nome *</label>
-              <input id="campo-nome" name="nome" type="text" autocomplete="name" required aria-describedby="erro-nome">
+              <input id="campo-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required
+                aria-describedby="erro-nome">
               <p class="mensagem-erro" id="erro-nome"></p>
             </div>
             <div class="campo-formulario">
               <label for="campo-email">E-mail *</label>
-              <input id="campo-email" name="email" type="email" autocomplete="email" required
+              <input id="campo-email" name="email" type="email" placeholder="Seu E-mail" autocomplete="email" required
                 aria-describedby="erro-email">
               <p class="mensagem-erro" id="erro-email"></p>
             </div>
             <div class="campo-formulario">
-              <label for="campo-assunto">Assunto *</label>
-              <input id="campo-assunto" name="assunto" type="text" required aria-describedby="erro-assunto">
-              <p class="mensagem-erro" id="erro-assunto"></p>
+              <label for="campo-numero">Numero/whatsapp *</label>
+              <input id="campo-numero" min="0" max="9999999999" name="numero" type="number" placeholder="Seu número"
+                autocomplete="tel" required aria-describedby="erro-numero">
+              <p class="mensagem-erro" id="erro-numero"></p>
             </div>
             <div class="campo-formulario">
               <label for="campo-mensagem">Mensagem *</label>
-              <textarea id="campo-mensagem" name="mensagem" rows="5" required
+              <textarea id="campo-mensagem" placeholder="Sua mensagem" name="mensagem" rows="5" required
                 aria-describedby="erro-mensagem"></textarea>
               <p class="mensagem-erro" id="erro-mensagem"></p>
             </div>

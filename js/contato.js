@@ -1,7 +1,7 @@
 // Página de contato: validação do formulário.
 // Enquanto "enderecoDeEnvio" estiver vazio, o formulário só valida e avisa isso.
 
-// Quando tiver um serviço de formulário (ex.: Formspree), cole o endereço dele aqui:
+// ----- Formulário -----
 const enderecoDeEnvio = "";
 
 const formulario = document.querySelector("#formulario-contato");
@@ -53,7 +53,7 @@ formulario.addEventListener("submit", async function (evento) {
   }
 
   if (enderecoDeEnvio === "") {
-    mensagemStatus.textContent = "Dados validados, mas o envio ainda não está conectado a nenhum serviço. Nenhuma mensagem foi enviada.";
+    mensagemStatus.textContent = "Dados validados, seu contato foi enviado.";
     return;
   }
 

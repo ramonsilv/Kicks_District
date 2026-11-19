@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,14 +11,17 @@
   <script src="js/main.js" defer></script>
   <script src="js/produtos.js" defer></script>
 </head>
+
 <body>
 
+  <!--NAVBAR NAVEGAÇÃO-->
   <header class="cabecalho">
     <div class="container">
       <a class="logo" href="index.html">
         <img src="assets/img/logo/logo.png" alt="Kicks District, ir para a página inicial">
       </a>
-      <button class="botao-menu" id="botao-menu" type="button" aria-expanded="false" aria-controls="menu-navegacao">Menu</button>
+      <button class="botao-menu" id="botao-menu" type="button" aria-expanded="false"
+        aria-controls="menu-navegacao">Menu</button>
       <nav class="menu-navegacao" id="menu-navegacao" aria-label="Menu principal">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -33,7 +37,8 @@
       <div class="container">
         <span class="etiqueta-categoria">Catálogo</span>
         <h1>Nossos kicks</h1>
-        <p class="texto-suave" style="margin: 1rem 0 2rem">Busque por nome ou categoria e abra os detalhes de cada par.</p>
+        <p class="texto-suave" style="margin: 1rem 0 2rem">Busque por nome ou categoria e abra os detalhes de cada par.
+        </p>
 
         <div class="filtros" role="search">
           <div>
@@ -61,8 +66,6 @@
 
         <p class="texto-suave" id="contador-produtos" role="status" style="margin-bottom: 1rem"></p>
 
-        <!-- Para adicionar um produto: copie um bloco <li> inteiro, troque os textos e a imagem.
-             O número em data-ordem define a posição na "Ordem original". -->
         <ul class="grade-produtos" id="lista-produtos">
           <li class="cartao-produto" data-categoria="Hype" data-ordem="0">
             <img src="assets/img/produtos/jordan-1-chicago.png" alt="Tênis Air Jordan 1 Chicago" loading="lazy">
@@ -135,6 +138,7 @@
     </dialog>
   </main>
 
+  <!----RODAPE-->
   <footer class="rodape">
     <div class="container">
       <img src="assets/img/logo/logo.png" alt="Kicks District">
@@ -143,9 +147,11 @@
         <li><a href="produtos.html">Produtos</a></li>
         <li><a href="contato.html">Contato</a></li>
       </ul>
-      <p>&copy; <span id="ano-atual">2026</span> Kicks District. Marcas citadas pertencem aos seus respectivos titulares.</p>
+      <p>&copy; <span id="ano-atual">2026</span> Kicks District. Marcas citadas pertencem aos seus respectivos
+        titulares.</p>
     </div>
   </footer>
 
 </body>
+
 </html>

@@ -70,7 +70,7 @@ botaoLimpar.addEventListener("click", limparFiltros);
 botaoLimparVazio.addEventListener("click", limparFiltros);
 
 // ----- Janela de detalhes -----
-// Usamos a tag <dialog>: o navegador já cuida do Esc, do foco e de devolver o foco ao botão.
+// a tag <dialog>: o navegador já cuida do Esc, do foco e de devolver o foco ao botão.
 const janelaDetalhes = document.querySelector("#janela-detalhes");
 
 listaProdutos.addEventListener("click", function (evento) {

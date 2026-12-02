@@ -3,7 +3,7 @@
 Site feito só com HTML, CSS e JavaScript, sem framework e sem instalar nada.
 
 ## Como abrir
-Dê dois cliques no `index.html`. Se algo estranho acontecer, rode `python -m http.server 8000` dentro da pasta e abra `http://localhost:8000`.
+baixe os arquivos do site em `.zip` descompacte os arquivos do projeto, abra o arquivo `index.html`.
 
 ## Onde mexer
 | Quero... | Arquivo |
@@ -22,8 +22,3 @@ Dê dois cliques no `index.html`. Se algo estranho acontecer, rode `python -m ht
 - `js/contato.js`: validação do formulário
 - `assets/img/logo`, `assets/img/banners`, `assets/img/produtos`, `assets/favicon`
 
-## Limitações
-- O formulário valida, mas **não envia** nada até você configurar `enderecoDeEnvio`.
-- Os produtos não têm preço nem estoque (não foram informados), então não há filtro de preço.
-- A logo é branca, então o site precisa de fundo escuro.
-- Não foram usados: `carrosel-01.svg` ("Drop 01 / Nova coleção"), `carrossel-04.svg` ("Limited Drop") e o arquivo `_avif`.

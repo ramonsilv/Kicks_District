@@ -1,4 +1,4 @@
-// Código que roda em todas as páginas: menu do celular, ano do rodapé,
+
 // imagens com erro e o carrossel da página inicial.
 
 // ----- Menu do celular -----
@@ -21,7 +21,7 @@ document.querySelectorAll("img").forEach(function (imagem) {
   });
 });
 
-// ----- Carrossel (só existe na página inicial) -----
+// ----- Carrossel -----
 const carrossel = document.querySelector("#carrossel");
 
 if (carrossel) {
